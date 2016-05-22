@@ -36,7 +36,37 @@ The [EventTest](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/Event
 3) copyTest. Tests the copy-method. This is a data driven test, and test data (construction parameters are fetched from the copyTest_data() data function, which reuses test data from construcrorTest. 
 
 ### DatabaseHandlerTest
-TODO
+The [DatabaseHandlerTest](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/DatabaseHandlerTest) project is a qt unit test project that implements unit tests for the [EventTimerNS::DatabaseHandler](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/databasehandler.hh) class ([implementation](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/databasehandler.cc)), which is part of EventTimer's internal implementation. All test cases are defined in [tst_databasehandlertest.cc](http://github.com/PerttuP/EventTimer/blob/master/UnitTests/DatabaseHandlerTest/tst_databasehandlertest.cc). All test cases are implemented as data driven tests using QTest test framework. All test cases use the same test data, which defines different test configurations for the DatabaseHandler object.
+
+All tests are performed using only local SQLite database without authentication. This is because I'm personally interested using the component only with this setup. Since database handling is implemented using QtSql module, all other supported database types are expected to work as well. Tests for other database configurations can be implemented simply adding new rows to the test data, defined in the addEventsTest data function. All the other test cases reuse this data funtion.
+
+The DatabaseHandlerTest consists of following test cases:
+
+1) unknownDbTypeTest. This test case tests instantiating DatabaseHandler(DBH) using an unsupported database type. This should cause instantiated DBH having invalid state.
+
+2) invalidTableNameTest. This test case tests instantiating DBH using illegal SQL identifier as table name. Like previously, this should cause instantiated DBH having invalid state.
+
+3) getEventNotFound. This test case tests the DBH's getEvent method with id-parameter that is not found in the database. Result should be a returned event with unassigned id, while DBH's errorString remains empty.
+
+4) addEventsTest. This test case tests adding events into database. Results are verified using DBH's getEvent method.
+
+5) removeEventsTest. This test case tests removing events from the database. Results are verified using DBH's getEvent method.
+
+6) clearDynamicEvents. This test case tests DBH's clearDynamic method, which is supposed to remove all events of dynamic type.
+
+7) updateEventTest. Tests DBH's updateEvent method.
+
+8) checkOccuredTest. Tests DBH's checkOccured method.
+
+9) nextEventsTest. Tests DBH's nextEvents method.
+
+10) addRemoveTest. Tests adding and removing events sequently.
+
+11) addUpdateTest. Tests adding and updating events sequently.
+
+12) twoHandlersDifferentTablesTest. Tests adding and removing events using two DBH instances using different tables in the same database simuntaniously. The purpose of this test is to make sure that two DBHs handling different tables in same database at the same time do not interfere with each other.
+
+DBH's clear all and getEvent do not have their own test cases. However, these methods are used in other test cases, and since all these test cases pass, we can safely say that these methods work as intended.
 
 ### DatabaseHandlerBenchmark
 TODO
