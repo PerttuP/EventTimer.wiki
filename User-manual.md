@@ -18,10 +18,10 @@ To use the component in your project, link the binary file as a shared library. 
 
 
 ## Using the EventTimer component in your code
-This section describes broadly how EventTimer can be used in your code. More detailed reference to classes and interfaces is created using Doxygen. Class reference can be generated running Doxygen in the EventTimer directory. Ready doxyfile is provided there. Class reference gives detailded description for all available classes, methods, types and constants. This documentation is based on doxygen comments embedded into the header files in the EventTimer/inc directory.
+This section describes broadly how EventTimer can be used in your code. More detailed reference to classes and interfaces is created using [Doxygen](http://www.stack.nl/~dimitri/doxygen/). Class reference can be generated running Doxygen in the EventTimer directory. Predefined doxyfile is provided there. Class reference gives detailded description for all available classes, methods, types and constants. This documentation is based on doxygen comments embedded into the header files in the [EventTimer/inc](http://github.com/PerttuP/EventTimer/tree/master/EventTimer/inc) directory.
 
 ### Implementing interfaces
-Using the EventTimer requires user-provided implementation for the EventHandler interface. This interface implementation is responsible for reacting to occuring events. Interface consists of one method, which will be called from the EventTimer every time events occur. Below is an example implementation, which only prints the name of the occured event.
+Using the EventTimer requires user-provided implementation for the [EventHandler](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventhandler.hh) interface. This interface implementation is responsible for reacting to occuring events. Interface consists of one method, which will be called from the EventTimer every time events occur. Below is an example implementation, which only prints the name of the occured event.
 ```C++
 class MyEventHandler : public EventTimerNS::EventHandler
 {
@@ -33,7 +33,7 @@ public:
 };
 ```
 
-User can also provide implementation for the Logger interface. This interface consists of one method that will be called by the EventTimer in certain situations. Implementing this interface is not mandatory. If implementation is not provided, no log messages are generated. Below is an example implementation that prints the log messages.
+User can also provide implementation for the [Logger](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/logger.hh) interface. This interface consists of one method that will be called by the EventTimer in certain situations. Implementing this interface is not mandatory. If implementation is not provided, no log messages are generated. Below is an example implementation that prints the log messages.
 ```C++
 class MyLogger : public EventTimerNS::Logger
 {
@@ -46,13 +46,13 @@ public:
 ```
 
 ### Instantiating EventTimer
-The EventTimerBuilder class is responsible for configuration and instantiation of the EventTimer component. The instantiation is done by calling the static create-method in the EventTimerNS::EventTimerBuilder class. This method creates a new instance of EventTimerNS::EventTimer. The ownership of new instance is passed to the caller, and the caller is responsible for deleting the instance at some point.
+The [EventTimerBuilder](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimerbuilder.hh) class is responsible for configuration and instantiation of the EventTimer component. The instantiation is done by calling the static create-method in the EventTimerNS::EventTimerBuilder class. This method creates a new instance of [EventTimer](https://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh). The ownership of new instance is passed to the caller, and the caller is responsible for deleting the instance at some point.
 
 The EventTimerNS::EventTimerBuilder::create method takes a configuration object as its parameter. Members of this object define the configuration parameters for the EventTimer instance. The table below describes these configuration parameters.
 
 Parameter|Type|Description|Notes
 ---|---|---|---
-dbType|QString|Type of underlaying database. Refer to QSqlDriver documentation for available values.|Using SQLite as underlaying database type is recommended (requires installed sqlite3). Value: 'QSQLITE'
+dbType|QString|Type of underlaying database. Refer to [QSqlDriver](http://doc.qt.io/qt-5.6/qsqldriver.html) documentation for available values.|Using [SQLite](https://www.sqlite.org/) as underlaying database type is recommended (requires installed sqlite3). Value: 'QSQLITE'
 dbName|QString|Name of the underlaying database.|dbName must be a valid database name. Example: 'MyDB.db'
 tableName|QString|Name of used table in the underlaying database.|tableName must be a valid SQL identifier. Example: 'events'.
 dbHostName|QString|Database host name (remote databases only).|Leave this parameter empty, when using local database (recommended).
@@ -95,7 +95,7 @@ else {
 
 After instantiation, EventTimer instace can be accessed through the EventTimer interface. This interface allows following operations:
 
-1) Scheduling new events. Events can be added using the addEvent method. See doxygen-documentation or header file for reference.
+1) Scheduling new events. Events can be added using the addEvent method. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference.
 Example:
 ```C++
 // Set light on after 10 seconds.
@@ -108,7 +108,7 @@ if (lightOn.id() == EventTimerNS::Event::UNASSIGNED_ID) {
 ]
 ```
 
-2) Removing scheduled events. Events can be removed using the removeEvent-method. See doxygen-documentation or header file for reference. Example:
+2) Removing scheduled events. Events can be removed using the removeEvent-method. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference. Example:
 ```C++
 // Cancel switching light on
 if ( !timer->removeEvent(lightOn.id()) ) {
@@ -117,7 +117,7 @@ if ( !timer->removeEvent(lightOn.id()) ) {
 }
 ```
 
-3) Checking event status. Event can be returned from the database using the getEvent-method. See doxygen-documentation or header file for reference. Example:
+3) Checking event status. Event can be returned from the database using the getEvent-method. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference. Example:
 ```C++
 // Check how many repeats event has left.
 EventTimerNS::Event e = timer->getEvet(repetedEvent.id());
@@ -135,7 +135,7 @@ else {
 }
 ```
 
-4) Checking next occuring events. This can be done using the nextEvents-method. See doxygen-documentation or header file for reference. Example:
+4) Checking next occuring events. This can be done using the nextEvents-method. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference. Example:
 ```C++
 // Check next occuring event
 using namespace EventTimerNS;
@@ -154,10 +154,10 @@ else {
 }
 ```
 
-5) Clearing dynamic events. Events having dynamic type can be removed with cleadDynamic-method. This will be done automatically when start-method is called. See doxygen-documentation or header file for reference.
+5) Clearing dynamic events. Events having dynamic type can be removed with cleadDynamic-method. This will be done automatically when start-method is called. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference.
 
-6) Clearing all events. The clearAll-method removes all scheduled events from the database, including static and infinitely repeated events. See doxygen-documentation for reference.
+6) Clearing all events. The clearAll-method removes all scheduled events from the database, including static and infinitely repeated events. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference.
 
-6) Setting new EventHandler. EventHandler can be changed at any time calling the setEventHandler method. See doxygen-documentation or header file for reference.
+6) Setting new EventHandler. EventHandler can be changed at any time calling the setEventHandler method. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference.
 
-7) Setting new Logger. Logger can be changed at any time calling the setLogger method. Log messages can be disabled setting null-pointer as logger. See doxygen-documentation or header file for reference.
+7) Setting new Logger. Logger can be changed at any time calling the setLogger method. Log messages can be disabled setting null-pointer as logger. See doxygen-documentation or [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for reference.
