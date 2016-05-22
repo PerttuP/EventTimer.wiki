@@ -21,13 +21,19 @@ TODO
 ## EventTimerExample
 This subproject, located in the [EventTimerExample](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample) directory, contains a simple example program on how to instantiate and use the EventTimer component. Purpose of this program is to help users getting started but also to test complete, precompiled EventTimer in practice.
 
-The EventTimerExample project consists of two files: [EventTimerExample.pro](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/EventTimerExample.pro) and [main.cc](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/main.cc). The program source code is written in main.cc, and linking with EventTimer is done in the project file. Running the example program requires The EventTimer project to be compiled first.
+The EventTimerExample project consists of two files: [EventTimerExample.pro](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/EventTimerExample.pro) and [main.cc](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/main.cc). The program source code is written in main.cc, and linking with EventTimer is done in the project file. Running the example program requires The EventTimer project to be compiled first, and [sqlite](https://www.sqlite.org/) to be installed in the system.
 
 ## UnitTests
 The UnitTests project is a qt subdirs project that contains all automated tests for EventTimer classes. There are four subprojects: EventTest, DatabaseHandlerTest, DatabaseHandlerBenchmark and EventTimerLogicTest.
 
 ### EventTest
-TODO
+The [EventTest](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/EventTest) project is a qt unit test project that implements unit tests for the [EventTimerNS::Event](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/event.hh) class ([implementation](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/event.cc)). Tests are implemented using the QTest test framework. All test cases are defined in [tst_eventtest.cc](http://github.com/PerttuP/EventTimer/blob/master/UnitTests/EventTest/tst_eventtest.cc). The unit tests consist of following test cases:
+
+1) constructorTest. This test case tests Event constructor with several different parameters. This method also tests the id and setId methods. This is a  data driven test, and test data (construction parameters) are fetched from the constructorTest_data() QTest data method.
+
+2) isValidTest. This test case tests the Event's isValid method with different combinations of attributes. This test case also tests the setter and getter methods for each event attribute. This is a data driven test, and test data (attribute values) are fetched from the isValidTest_data() data function.
+
+3) copyTest. Tests the copy-method. This is a data driven test, and test data (construction parameters are fetched from the copyTest_data() data function, which reuses test data from construcrorTest. 
 
 ### DatabaseHandlerTest
 TODO
