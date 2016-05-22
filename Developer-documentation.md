@@ -2,7 +2,7 @@
 
 This page describes the EventTimer architecture, implementation details and automated test cases. This document is directed to developers maintaining or developing the software further.
 
-The project consists of multiple qt projects. The top level project [EventTimerHub](http://github.com/PerttuP/EventTimer/blob/master/EventTimerHub.pro) is a qt subdirs project containing all different parts of the project as its subprojects. Direct subprojects for the EventTimerHub project are [EventTimer](http://github.com/PerttuP/EventTimer/tree/master/EventTimer), [EventTimerExample](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample) and [UnitTests](http://github.com/PerttuP/EventTimer/tree/master/UnitTests).
+The project consists of multiple qt projects. The top level project [EventTimerHub](http://github.com/PerttuP/EventTimer/blob/master/EventTimerHub.pro) is a qt subdirs project containing all different parts of the project as its subprojects. Direct subprojects for the EventTimerHub project are [EventTimer](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#eventtimer), [EventTimerExample](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#eventtimerexample) and [UnitTests](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#unittests).
 
 ## EventTimer
 This section describes the contets of the EventTimer project, located in the [EventTimer](https://github.com/PerttuP/EventTimer/tree/master/EventTimer) directory.
@@ -13,7 +13,11 @@ The EventTimer project contains the actual implementation for the EventTimer com
 In addition to source code files, the EventTimer directory contains [the qt project file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/EventTimer.pro) for the EventTimer subproject, [Doxyfile](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/Doxyfile), which can be used to generate html-referece for public classes and interfaces (defined in the inc-directory), and [doxygeninfo.hh](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/doxygeninfo.hh), which defines the main page for doxygen documentation.
 
 ### EventTimer architecture
-TODO
+Down below is the UML class diagram of the EventTimer component. The diagram shows all classes and their relations.
+
+![](https://github.com/PerttuP/EventTimer/blob/master/doc/ClassDiagram.jpg)
+
+As seen in the diagram, EventTimer's public interface consists of one implemented interface (EventTimer), two interfaces to be implemented (EventHandler and Logger), one utility class (Event) and one builder class (EventTimerBuilder). These classes and interfaces are everything the component user needs to know about the implementation. The actual implementation of the EventTimer interface is the EventTimerLogic class, which uses the DatabaseHandler class to implement database transactions. Brief description of each class and interface if given in next section.
 
 ### Implementation details
 TODO
@@ -24,7 +28,7 @@ This subproject, located in the [EventTimerExample](http://github.com/PerttuP/Ev
 The EventTimerExample project consists of two files: [EventTimerExample.pro](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/EventTimerExample.pro) and [main.cc](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/main.cc). The program source code is written in main.cc, and linking with EventTimer is done in the project file. Running the example program requires The EventTimer project to be compiled first, and [sqlite](https://www.sqlite.org/) to be installed in the system.
 
 ## UnitTests
-The UnitTests project is a qt subdirs project that contains all automated tests for EventTimer classes. There are four subprojects: EventTest, DatabaseHandlerTest, DatabaseHandlerBenchmark and EventTimerLogicTest.
+The UnitTests project is a qt subdirs project that contains all automated tests for EventTimer classes. There are four subprojects: [EventTest](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#eventtest), [DatabaseHandlerTest](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#databasehandlertest), [DatabaseHandlerBenchmark](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#databasehandlerbenchmark) and [EventTimerLogicTest](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation#eventtimerlogictest).
 
 ### EventTest
 The [EventTest](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/EventTest) project is a qt unit test project that implements unit tests for the [EventTimerNS::Event](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/event.hh) class ([implementation](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/event.cc)). Tests are implemented using the QTest test framework. All test cases are defined in [tst_eventtest.cc](http://github.com/PerttuP/EventTimer/blob/master/UnitTests/EventTest/tst_eventtest.cc). The unit tests consist of following test cases:
