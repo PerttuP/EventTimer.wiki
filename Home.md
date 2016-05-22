@@ -13,4 +13,4 @@ Follow the link below to view the user manual page. This manual provides neccess
 
 Follow the link below to view the developer documentation page. Purpose of this page is to describe the EventTimer component's internal implementation and automated test cases. This documentation is supposed to help maintenance and further developement of the software.
 
-Developer documentation
+[Developer documentation](http://github.com/PerttuP/EventTimer/wiki/Developer-documentation)
