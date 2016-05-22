@@ -19,7 +19,9 @@ TODO
 TODO
 
 ## EventTimerExample
-TODO
+This subproject, located in the [EventTimerExample](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample) directory, contains a simple example program on how to instantiate and use the EventTimer component. Purpose of this program is to help users getting started but also to test complete, precompiled EventTimer in practice.
+
+The EventTimerExample project consists of two files: [EventTimerExample.pro](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/EventTimerExample.pro) and [main.cc](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample/main.cc). The program source code is written in main.cc, and linking with EventTimer is done in the project file. Running the example program requires The EventTimer project to be compiled first.
 
 ## UnitTests
 The UnitTests project is a qt subdirs project that contains all automated tests for EventTimer classes. There are four subprojects: EventTest, DatabaseHandlerTest, DatabaseHandlerBenchmark and EventTimerLogicTest.
