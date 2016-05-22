@@ -20,6 +20,31 @@ To use the component in your project, link the binary file as a shared library. 
 ## Using the EventTimer component in your code
 This section describes broadly how EventTimer can be used in your code. More detailed reference to classes and interfaces is created using Doxygen. Class reference can be generated running Doxygen in the EventTimer directory. Ready doxyfile is provided there. Class reference gives detailded description for all available classes, methods, types and constants. This documentation is based on doxygen comments embedded into the header files in the EventTimer/inc directory.
 
+### Implementing interfaces
+Using the EventTimer requires user-provided implementation for the EventHandler interface. This interface implementation is responsible for reacting to occuring events. Interface consists of one method, which will be called from the EventTimer every time events occur. Below is an example implementation, which only prints the name of the occured event.
+```C++
+class MyEventHandler : public EventTimerNS::EventHandler
+{
+public:
+   virtual void notify(const EventTimerNS::Event& e)
+   {
+      std::cout << e.name().toStdString() << std::endl;
+   }
+};
+```
+
+User can also provide implementation for the Logger interface. This interface consists of one method that will be called by the EventTimer in certain situations. Implementing this interface is not mandatory. If implementation is not provided, no log messages are generated. Below is an example implementation that prints the log messages.
+```C++
+class MyLogger : public EventTimerNS::Logger
+{
+public:
+   virtual void logMsg(const QString& msg)
+   {
+      std::cout << msg.toStdString() << std::endl;
+   }
+};
+```
+
 ### Instantiating EventTimer
 The EventTimerBuilder class is responsible for configuration and instantiation of the EventTimer component. The instantiation is done by calling the static create-method in the EventTimerNS::EventTimerBuilder class. This method creates a new instance of EventTimerNS::EventTimer. The ownership of new instance is passed to the caller, and the caller is responsible for deleting the instance at some point.
 
