@@ -2,6 +2,11 @@
 
 This page describes the EventTimer component in the user's perspective. This page contains all neccessary information for compiling, deploying and using the component.
 
+## General purpose
+EventTimer is a generalized version of the SignalGenerator application used in [Auxilo2](http://github.com/coder4803/auxilo2) smart home project. The original application for this component is to schedule smart home events, such as 'Switch coffee machine off after 30 minutes'. SignalGenerator kept track on events and notified the system when events occur. After being generalized, this component can be used for similiar purposes in other context.
+
+Events are stored into persistent database. This allows storing events permanently, and make them survive program start and exit. Since database operations are inherently slow, using this component is feasible only if timing accuracy does not need to be high (response time < 1 second).
+
 ## Building the EventTimer
 EventTimer is a Qt-based cross platform component. Compiling and using the EventTimer requires QtCore and QtSql libraries, coming with Qt-libraries. The software was developed with Qt version 5.4.2. Compatibility with older Qt versions is not guaranteed.
 
