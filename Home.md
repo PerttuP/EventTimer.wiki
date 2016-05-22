@@ -4,9 +4,9 @@ Welcome to the EventTimer wiki!
 This wiki page documents the EventTimer component in both user and developer perspectives.
 
 ## User manual
-Follow the link below to view the user manual page. This manual provides neccessary information for using the EventTimer component in your own projects without dwelling into implementation details.
+Follow the link below to view the user manual page. This manual provides neccessary information for using the EventTimer component in your own projects without delving into implementation details.
 
-User manual
+[User manual](http://github.com/PerttuP/EventTimer/wiki/User-manual)
 
 
 ## Developer documentation
