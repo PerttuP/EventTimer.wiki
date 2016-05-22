@@ -69,7 +69,39 @@ The DatabaseHandlerTest consists of following test cases:
 DBH's clear all and getEvent do not have their own test cases. However, these methods are used in other test cases, and since all these test cases pass, we can safely say that these methods work as intended.
 
 ### DatabaseHandlerBenchmark
-TODO
+[DatabaseHandlerBenchmark](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/DatabaseHandlerBenchmark) is a qt unit test project that implements performance tests for the DatabaseHandler class, functionally tested in the DatabaseHandlerTest project. Benchmarking is implemented using benchmarking utilities in QTest test framework. All tests are implemented in [tst_databasehandlerbenchmark.cc](https://github.com/PerttuP/EventTimer/blob/master/UnitTests/DatabaseHandlerBenchmark/tst_databasehandlerbenchmark.cc)
+
+The performance tests consist of following test cases:
+
+1) constructorBenchmark. Performace test for DatabaseHandler constructor.
+
+2) addEventBenchmark. Performace test for adding event in an empty database.
+
+3) updateSingleBenchmark. Performance test for updating lonely event in the database.
+
+4) getEventSingle. Performance test for getting lonely event in the database.
+
+5) nextEventsBenchmark. Performance test for getting small amount (3) next events in relatively small database (20 events)
+
+6) addUpdateRemoveSingleEvent. Performance test for sequential addition, updating and removal of a lonely event in the database.
+
+7) addThousandEvents. Performance test for adding 1000 events in the database.
+
+8) updateThousandEvents. Performance test for updating 1000 different events in the database.
+
+9) getThousandEvent. Performance test for getting 1000 different events in the database.
+
+10) get500ExpiredEvents. Performance test for getting list of 500 expired events from database of 1000 events.
+
+11) oneNextEventsFromThousandEvents. Performance test for getting the next event from database of 1001 events.
+
+12) thousandNextEvents. Performance test for getting 1000 next events from database of 1002 events.
+
+13) clear500DynamicEvents. Performance tests for clearing 500 next events from database of 1002 events.
+
+14) clear500Events. Performance tests for clearing 500 remaining events.
+
+15) removeThousand events. Performance test for removing 1000 events one by one from database having originally 1000 events.
 
 ### EventTimerLogicTest
 TODO
