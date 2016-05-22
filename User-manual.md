@@ -39,4 +39,29 @@ If configuration parameters are invalid or instantiation fails for some other re
 
 When using SQLite as underlaying database type, no other initialization tasks are required. The EventTimer creates the database the table if those do not already exist. Be sure that only one EventTimer instance is using the same table in the same database at the same time.
 
-After instantiation, the user must set at liest the event handler for the EventTimer before starting it.
+After instantiation, the user must set at liest the event handler for the EventTimer before starting it. Below is an example code for instantiating EventTimer. Code instantiates EventTimer using 'event_database.db' named SQLite database, and table named 'events' in it. Database is a local database and authentication is not required. Timer checks for occured events every 1000 milliseconds.
+
+```C++
+// Set configuration and instantiate timer
+EventTimerNS::EventTimerBuilderConfiguration conf;
+conf.dbType = "QSQLITE";
+conf.dbName = "event_database.db";
+conf.tableName = "events";
+conf.refreshRateMsec = 1000;
+EventTimerNS::EventTimer* timer = EventTimerNS::EventTimerBuilder::create(conf);
+
+// Check that timer was instantiated successfully.
+if (!timer->isValid()){
+   std::cerr << timer->errorString().toStdString() << std::endl;
+   // Error handling code...
+} 
+else {
+   // Start timer
+   MyEventHandler* handler = new MyEventHandler();   // User implementation for the EventHandler interface.
+   MyLogger* logger = new MyLogger();                // User implementation for the Logger interface.
+   timer->setHandler(handler);
+   timer->setLogger(logger);
+   timer->start();
+   // etc...
+}
+```
