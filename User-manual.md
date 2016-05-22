@@ -39,7 +39,7 @@ If configuration parameters are invalid or instantiation fails for some other re
 
 When using SQLite as underlaying database type, no other initialization tasks are required. The EventTimer creates the database the table if those do not already exist. Be sure that only one EventTimer instance is using the same table in the same database at the same time.
 
-After instantiation, the user must set at liest the event handler for the EventTimer before starting it. Below is an example code for instantiating EventTimer. Code instantiates EventTimer using 'event_database.db' named SQLite database, and table named 'events' in it. Database is a local database and authentication is not required. Timer checks for occured events every 1000 milliseconds.
+After instantiation, the user must set at liest the event handler for the EventTimer before starting it. User is required to provide implementation for the EventHandler interface. User can also provide implementation for the Logger interface to receive log messages from the EventTimer. Below is an example code for instantiating EventTimer. Code instantiates EventTimer using 'event_database.db' named SQLite database, and table named 'events' in it. Database is a local database and authentication is not required. Timer checks for occured events every 1000 milliseconds.
 
 ```C++
 // Set configuration and instantiate timer
@@ -65,3 +65,74 @@ else {
    // etc...
 }
 ```
+
+### Using the EventTimer
+
+After instantiation, EventTimer instace can be accessed through the EventTimer interface. This interface allows following operations:
+
+1) Scheduling new events. Events can be added using the addEvent method. See doxygen-documentation or header file for reference.
+Example:
+```C++
+// Set light on after 10 seconds.
+QDateTime now = QDateTime::currentDateTime();
+EventTimerNS::Event lightOn("lightOn", now.addSecs(10).toString(EventTimerNS::Event::TIME_FORMAT));
+timer->addEvent(&lightOn);
+if (lightOn.id() == EventTimerNS::Event::UNASSIGNED_ID) {
+   std::cerr << timer->errorString().toStdString() << std::endl;
+   // Error handling...
+]
+```
+
+2) Removing scheduled events. Events can be removed using the removeEvent-method. See doxygen-documentation or header file for reference. Example:
+```C++
+// Cancel switching light on
+if ( !timer->removeEvent(lightOn.id()) ) {
+   std::cerr << timer->errorString().toStdString() << std::endl;
+   // Error handling...
+}
+```
+
+3) Checking event status. Event can be returned from the database using the getEvent-method. See doxygen-documentation or header file for reference. Example:
+```C++
+// Check how many repeats event has left.
+EventTimerNS::Event e = timer->getEvet(repetedEvent.id());
+if (e.id() == EventTimerNS::Event::UNASSIGNED_ID){
+   if (timer->errorString().isEmpty()) {
+      std::cout << "Event has 0 repeats left and has been removed." << std::endl;
+   }
+   else {
+      std::cerr << "Error: " << timer->errorString().toStdString() << std::endl;
+      // Error handling...
+   }
+}
+else {
+   std::cout << "Repeats left: " << e.repeats() << std::endl;
+}
+```
+
+4) Checking next occuring events. This can be done using the nextEvents-method. See doxygen-documentation or header file for reference. Example:
+```C++
+// Check next occuring event
+using namespace EventTimerNS;
+std::vector<Event> next = timer->nextEvents(QDateTime::currentDateTime().toString(Event::TIME_FORMAT), 1);
+if (next.empty()) {
+   if (timer->errorString.isEmpty()) {
+      std::cout << "No scheduled events." << std::endl;
+   }
+   else {
+      std::cerr << "Error: " << timer->errorString().toStdString() << std::endl;
+      // Error handling...
+   }
+}
+else {
+   std::cout << "Next event: " << next[0].name().toStdString() << std::endl;
+}
+```
+
+5) Clearing dynamic events. Events having dynamic type can be removed with cleadDynamic-method. This will be done automatically when start-method is called. See doxygen-documentation or header file for reference.
+
+6) Clearing all events. The clearAll-method removes all scheduled events from the database, including static and infinitely repeated events. See doxygen-documentation for reference.
+
+6) Setting new EventHandler. EventHandler can be changed at any time calling the setEventHandler method. See doxygen-documentation or header file for reference.
+
+7) Setting new Logger. Logger can be changed at any time calling the setLogger method. Log messages can be disabled setting null-pointer as logger. See doxygen-documentation or header file for reference.
