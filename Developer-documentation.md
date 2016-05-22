@@ -104,4 +104,24 @@ The performance tests consist of following test cases:
 15) removeThousand events. Performance test for removing 1000 events one by one from database having originally 1000 events.
 
 ### EventTimerLogicTest
-TODO
+[EventTimerLogicTest](http://github.com/PerttuP/EventTimer/tree/master/UnitTests/EventTimerLogicTest) project is a qt unit test project testing the [EventTimerLogic](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/eventtimerlogic.hh) class ([implementation](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/eventtimerlogic.cc)), which is concrete implementation for the [EventTimerNS::EventTimer](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) interface. These testes are integration tests, since EventTimerLogic is composed of DatabaseHandler, which have been tested seperately in DatabaseHandlerTest and DatabaseHandlerBenchmark projects.
+
+EventTimerLogicTest consist of following test cases:
+
+1) invalidBuilderTest. Test instantiating EventTimerLogic (ETL) with invaldid configuration parameters. This should lead to an invalid ETL.
+
+2) validBuilderTest. Test instantiating ETL with valid configuration parameters. This should lead to a valid ETL.
+
+3) addEventTest. Test adding events for ETL.
+
+4) removeEvent. Test removing events from ETL.
+
+5) nextEventsTest. Test ETL's nextEvents methods.
+
+6) clearDynamicTest. Test ETL's clearDynamic method.
+
+7) clearAllTest. Test ETL's clearAll method.
+
+8) startClearsDynamicAndExpiredEventsTest. Verify that the ETL's start method clears dynamic and expired events.
+
+9) startNotifyPolicyTest. Test ETL's start method with optional NOTIFY parameter.
