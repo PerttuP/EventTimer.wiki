@@ -10,3 +10,28 @@ Compiling EventTimer requires a compiler supporting C++11 standard. C++11 featur
 EventTimer source code comes with a Qt-project file (EventTimer/EventTimer.pro). Makefile can be generated using qmake. Compile the project. Both debug and release builds are available. Be sure to use the release build in your final product. After compiling, move the output binary file (.dll/.so depending on your system) to location of your choice. Component can be interacted with header files in the EventTimer/inc directory. Copy this directory to location of your choice.
 
 To use the component in your project, link the binary file as a shared library. Add the inc-directory into the project's includepath.
+
+
+## Using the EventTimer component in your code
+This section describes broadly how EventTimer can be used in your code. More detailed reference to classes and interfaces is created using Doxygen. Class reference can be generated running Doxygen in the EventTimer directory. Ready doxyfile is provided there. Class reference gives detailded description for all available classes, methods, types and constants. This documentation is based on doxygen comments embedded into the header files in the EventTimer/inc directory.
+
+### Instantiating EventTimer
+The EventTimerBuilder class is responsible for configuration and instantiation of the EventTimer component. The instantiation is done by calling the static create-method in the EventTimerNS::EventTimerBuilder class. This method creates a new instance of EventTimerNS::EventTimer. The ownership of new instance is passed to the caller, and the caller is responsible for deleting the instance at some point.
+
+The EventTimerNS::EventTimerBuilder::create method takes a configuration object as its parameter. Members of this object define the configuration parameters for the EventTimer instance. The table below describes these configuration parameters.
+
+Parameter|Type|Description|Notes
+---|---|---|---
+dbType|QString|Type of underlaying database. Refer to QSqlDriver documentation for available values.|Using SQLite as underlaying database type is recommended (requires installed sqlite3). Value: 'QSQLITE'
+dbName|QString|Name of the underlaying database.|dbName must be a valid database name. Example: 'MyDB.db'
+tableName|QString|Name of used table in the underlaying database.|tableName must be a valid SQL identifier. Example: 'events'.
+dbHostName|QString|Database host name (remote databases only).|Leave this parameter empty, when using local database (recommended).
+userName|QString|Database user name.|Leave this parameter empty, if authentication is not required.
+password|QString|Database user password.|Leave this parameter empty if authentication is not required.
+refreshRateMsec|integer|Defines the rate of event polling. EventTimer checks for occured events periodically, and the length of period is defined by this parameter. Value 0 is a special case, where events are not polled, but EventTimer calculates the next occurence time and wakes up for that.|Negative values are not allowed. Using value 0 may save CPU time but leads to less predictable response times. Recommended refresh rate is 1000 or greater.
+
+If configuration parameters are invalid or instantiation fails for some other reason, EventTimer is still instantiated, but is not in a valid state. Validity can be checked using the isValid-method of the EventTimer instance. Error message is available calling instance's errorString-method. Discard an invalid EventTimer instance.
+
+When using SQLite as underlaying database type, no other initialization tasks are required. The EventTimer creates the database the table if those do not already exist. Be sure that only one EventTimer instance is using the same table in the same database at the same time.
+
+After instantiation, the user must set at liest the event handler for the EventTimer before starting it.
