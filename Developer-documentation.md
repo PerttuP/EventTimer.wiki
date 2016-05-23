@@ -20,7 +20,28 @@ Down below is the UML class diagram of the EventTimer component. The diagram sho
 As seen in the diagram, EventTimer's public interface consists of one implemented interface (EventTimer), two interfaces to be implemented (EventHandler and Logger), one utility class (Event) and one builder class (EventTimerBuilder). These classes and interfaces are everything the component user needs to know about the implementation. The actual implementation of the EventTimer interface is the EventTimerLogic class, which uses the DatabaseHandler class to implement database transactions. Brief description of each class and interface if given in next section.
 
 ### Implementation details
-TODO
+This section give brief description of each class present in the class diagram.
+
+**The Event class:** 
+This class represents a single event that can be scheduled with the EventTimer. Event has six attributes: **name** (QString, identifies event), **timestamp** (QString, represents the first time of occurence in format 'yyyy-MM-dd hh:mm:ss:zzz'), **type** (STATIC or DYNAMIC. Static events are preserved in the database while dynamic events are cleared every time EventTimer's start method is called), **interval** (unsigned, represents time between repeated events in milliseconds), **repeats** (unsigned, represents remaining repeat times after next occurence) and **id** (unsigned, unique for each event addded to the EventTimer). The Event class provides methods to read, modify and validate these attributes. Generate doxygen documentation or see the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/event.hh) for more detailed description.
+
+**The EventTimer interface:**
+This interface allows user to interact with the component once it has been instantiated. The interface allows adding elements to the schedule, remove them, check their state, check next upcoming events and clear the EventTimer from dynamic or all events. Generate doxygen documentation or see the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimer.hh) for more detailed description.
+
+**The EventTimerBuilder class:**
+This class is responsible for instantiating the EventTimer, hiding the actual implementation from the user. EventTimerBuilder creates both the DatabaseHandler object and the EventTimerLogic object using it. This class also defines type for storing EventTimer configuration parameters. Generate doxygen documentation or see the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventtimerbuilder.hh) for more detailed description.
+
+**The EventHandler interface.**
+Component user implements this interface, and injects it to the EventTimer before starting it. The interface allows EventTimer to notify user on occuring events. EventHandler's notify-method is called from EventTimer every time events occur, passing the occured event to the handler. Generate doxygen documentation or see the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/eventhandler.hh) for more detailed description.
+
+**The Logger interface:**
+Component user may implement this interface and inject it to the EventTimer at any time. The logger is sent log messages about significant events in the EventTimer, such as modifications and failures in the database. If no implementation is provided, no log messages are generated. Generate doxygen documentation or see the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/inc/logger.hh) for more detailed description.
+
+**The DatabaseHandler class:**
+This class is responsible for implementing all database transactions required by the EventTimerLogic class. Transactions consist of initializing database, adding, removing updating and quering events. Database transactions are implemented using database driver independent QtSql module. The rationale for this is to make it possible to use database of user's choice to store events. See the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/databasehandler.hh) for more detailed description.
+
+**The EventTimerLogic class:**
+This is the actual implementation of the EventTimer interface. This class is responsible for passing database operations to DatabaseHandler, checking for occuring events and notifying user on occured events. The class also may send log information to user if Logger implementation is provided. See the [header file](http://github.com/PerttuP/EventTimer/blob/master/EventTimer/src/eventtimerlogic.hh) for more detailed description.
 
 ## EventTimerExample
 This subproject, located in the [EventTimerExample](http://github.com/PerttuP/EventTimer/tree/master/EventTimerExample) directory, contains a simple example program on how to instantiate and use the EventTimer component. Purpose of this program is to help users getting started but also to test complete, precompiled EventTimer in practice.
